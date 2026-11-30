@@ -1,0 +1,391 @@
+/* =================================
+   ESTILOS GENERALES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0a2342;
+  color: #ffffff;
+}
+
+a {
+  color: inherit;
+}
+
+/* =================================
+   ENCABEZADO PRINCIPAL
+================================= */
+
+.encabezado {
+  height: 620px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 70px 8%;
+
+  background-image:
+    linear-gradient(90deg, transparent 35%, rgba(7, 12, 28, 0.15) 100%),
+    url('images/encabezado.png');
+
+  background-size: auto 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+
+.presentacion {
+  width: 48%;
+  max-width: 620px;
+  margin-left: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.presentacion h1 {
+  font-size: 48px;
+  margin: 0 0 12px;
+}
+
+.presentacion h2 {
+  font-size: 30px;
+  color: #38a9ff;
+  margin: 0 0 25px;
+}
+
+.presentacion p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #e2e8f0;
+}
+
+.redes-sociales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.redes-sociales a {
+  padding: 12px 25px;
+  border: 2px solid #279fff;
+  border-radius: 30px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.redes-sociales a:hover {
+  background-color: #1769bd;
+}
+
+/* =================================
+   SECCIÓN DE PROYECTOS
+================================= */
+
+.seccion-proyectos {
+  padding: 60px 8%;
+}
+
+.seccion-proyectos h2 {
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+.grilla-proyectos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* =================================
+   TARJETAS DE PROYECTOS
+================================= */
+
+.tarjeta-proyecto {
+  background-color: #252938;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+
+  /* Sombra para dar profundidad */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tarjeta-proyecto:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Espacio para las imágenes */
+
+.imagen-proyecto {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background-color: #d8d8d0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagen-proyecto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  object-position: left top;
+
+  /* Inclinación y desplazamiento */
+  transform: translate(30%, 10%) rotate(-7deg) scale(1.12);
+  transform-origin: center;
+
+  transition: transform 0.4s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Efecto al pasar el mouse */
+
+.imagen-proyecto:hover img {
+  transform: translate(0%, 0%) rotate(0deg) scale(1.08);
+}
+
+/* Calculadora sin inclinación */
+
+.proyecto-calculadora .imagen-proyecto img {
+  transform: none;
+}
+
+.proyecto-calculadora .imagen-proyecto:hover img {
+  transform: scale(1.08);
+}
+
+/* Información de cada proyecto */
+
+.informacion-proyecto {
+  padding: 20px;
+}
+
+.titulo-proyecto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.titulo-proyecto h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.titulo-proyecto a {
+  color: #8ab4f8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.titulo-proyecto a:hover {
+  color: #ffffff;
+}
+
+.informacion-proyecto p {
+  color: #cbd5e1;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* =================================
+   SECCIÓN DE CONTACTO
+================================= */
+
+#contacto {
+  padding: 60px 8%;
+  background-color: #202432;
+}
+
+#contacto h2 {
+  font-size: 32px;
+}
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
+
+.pie-pagina {
+  padding: 25px 8%;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.pie-pagina p {
+  margin: 8px 0;
+}
+
+/* =================================
+   DISEÑO RESPONSIVE
+================================= */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+  .grilla-proyectos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-items: stretch;
+  }
+}
+
+/* Encabezado en celulares */
+
+@media (max-width: 600px) {
+  .encabezado {
+    min-height: 850px;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 500px 6% 45px;
+
+    background-size: auto 100%;
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-color: #080d20;
+  }
+
+  .presentacion {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .presentacion h1 {
+    font-size: 34px;
+  }
+
+  .presentacion h2 {
+    font-size: 23px;
+  }
+
+  .presentacion p {
+    font-size: 15px;
+  }
+
+  .redes-sociales {
+    gap: 12px;
+  }
+}
+
+/* =================================
+   SECCIÓN DE CONTACTO
+================================= */
+
+.seccion-contacto {
+  padding: 80px 8%;
+  background-color: #202432;
+}
+
+.informacion-contacto {
+  max-width: 650px;
+}
+
+.informacion-contacto h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.informacion-contacto p {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.enlaces-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.enlaces-contacto a {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #343c50;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.enlaces-contacto a:hover {
+  background-color: #4b5d82;
+}
+
+/* Iconos de contacto */
+
+.enlaces-contacto {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.enlaces-contacto a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.enlaces-contacto svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.enlaces-contacto a:hover svg {
+  transform: translateY(-4px);
+  opacity: 0.7;
+}
+
+/* Iconos de redes sociales de la portada */
+
+.redes-sociales {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.redes-sociales a {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.redes-sociales svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.redes-sociales a:hover svg {
+  transform: translateY(-4px);
+  opacity: 0.7;
+}
